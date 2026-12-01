@@ -637,7 +637,39 @@ body{
     }
 
 }
+    
+@media print {
 
+.navbar,
+.theme-btn,
+.buttons,
+.portal-btn{
+
+display:none !important;
+
+}
+
+body{
+
+background:white !important;
+
+}
+
+.section{
+
+padding:15px 0 !important;
+
+}
+
+a{
+
+text-decoration:none;
+color:black;
+
+}
+
+}
+    
 </style>
 </head>
 
@@ -749,8 +781,9 @@ WhatsApp
 
 </a>
 
-<a href="assets/CV_Harol_Giovanni_Ciro.pdf"
-download
+<a
+href="#"
+onclick="window.print(); return false;"
 class="btn btn-secondary">
 
 Descargar CV
