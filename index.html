@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Harol Giovanni Ciro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#0F172A;
+    --secondary:#1E293B;
+    --accent:#2563EB;
+    --bg:#F8FAFC;
+    --card:#FFFFFF;
+    --text:#1E293B;
+    --border:#E2E8F0;
+}
+
+body.dark-mode{
+    --primary:#020617;
+    --secondary:#0F172A;
+    --accent:#3B82F6;
+    --bg:#0F172A;
+    --card:#1E293B;
+    --text:#F8FAFC;
+    --border:#334155;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s ease;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.navbar{
+    position:sticky;
+    top:0;
+    background:var(--card);
+    border-bottom:1px solid var(--border);
+    z-index:1000;
+}
+
+.nav-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+}
+
+.logo{
+    font-weight:800;
+    color:var(--accent);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:500;
+}
+
+.theme-btn{
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    background:var(--accent);
+    color:white;
+    font-size:18px;
+}
+
+.hero{
+
+    background:
+    linear-gradient(
+    135deg,
+    #0F172A,
+    #1E293B);
+
+    color:white;
+
+    padding:50px 20px 60px;
+
+    text-align:center;
+}
+
+.profile-img{
+
+    width:220px;
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    margin-bottom:25px;
+
+    border:6px solid rgba(255,255,255,.15);
+
+    box-shadow:
+    0 0 60px rgba(37,99,235,.45);
+
+}
+
+.badge{
+
+    display:inline-block;
+
+    padding:10px 20px;
+
+    background:rgba(37,99,235,.20);
+
+    border-radius:999px;
+
+    color:#93C5FD;
+
+    margin-bottom:25px;
+}
+
+.hero h1{
+
+    font-size:3.3rem;
+
+    font-weight:800;
+
+    margin-bottom:15px;
+}
+
+.hero h2{
+
+    font-size:1.25rem;
+
+    font-weight:400;
+
+    color:#CBD5E1;
+
+    max-width:900px;
+
+    margin:auto;
+}
+
+.hero-description{
+
+    max-width:850px;
+
+    margin:25px auto;
+
+    line-height:1.8;
+}
+
+.stats{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+    margin-top:35px;
+}
+
+.stat-card{
+
+    background:rgba(255,255,255,.07);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:16px;
+
+    padding:25px;
+
+    min-width:180px;
+}
+
+.stat-number{
+
+    font-size:2rem;
+
+    font-weight:800;
+
+    color:#60A5FA;
+}
+
+.buttons{
+
+    margin-top:35px;
+}
+
+.btn{
+
+    display:inline-block;
+
+    text-decoration:none;
+
+    padding:14px 28px;
+
+    border-radius:12px;
+
+    margin:8px;
+
+    font-weight:600;
+}
+
+.btn-primary{
+
+    background:var(--accent);
+
+    color:white;
+}
+
+.btn-secondary{
+
+    background:white;
+
+    color:#0F172A;
+}
+
+.section{
+
+    padding:80px 0;
+}
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+    font-size:2rem;
+
+    color:var(--accent);
+}
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(260px,1fr));
+
+    gap:20px;
+}
+
+.card{
+
+    background:var(--card);
+
+    padding:30px;
+
+    border-radius:16px;
+
+    border:1px solid var(--border);
+
+    transition:.3s;
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,.1);
+}
+
+.credentials-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+
+    gap:25px;
+}
+
+.credential-card{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    transition:.35s;
+
+    text-align:center;
+
+    overflow:hidden;
+}
+
+.credential-card:hover{
+
+    transform:
+    translateY(-10px)
+    scale(1.03);
+
+    border-color:var(--accent);
+
+    box-shadow:
+    0 20px 50px rgba(37,99,235,.25);
+
+}
+.credential-card:hover .credential-image{
+
+    transform:scale(1.03);
+
+    transition:.4s;
+
+}
+
+.credential-image{
+
+    width:100%;
+
+    height:260px;
+
+    object-fit:contain;
+
+    border-radius:12px;
+
+    margin-bottom:15px;
+
+    border:1px solid var(--border);
+    
+    padding:8px;
+
+}
+
+.credential-icon{
+
+    font-size:3rem;
+
+    margin-bottom:15px;
+}
+
+.credential-card h3{
+
+    margin-bottom:10px;
+}
+
+.credential-card p{
+
+    opacity:.8;
+
+    margin-bottom:20px;
+}
+
+.credential-btn{
+
+    display:inline-block;
+
+    padding:12px 24px;
+
+    border-radius:10px;
+
+    background:var(--accent);
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:600;
+}
+.timeline{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    border-left:4px solid var(--accent);
+
+    padding-left:30px;
+}
+
+.timeline-item{
+
+    margin-bottom:40px;
+
+    position:relative;
+}
+
+.timeline-item::before{
+
+    content:"";
+
+    width:18px;
+
+    height:18px;
+
+    background:var(--accent);
+
+    border-radius:50%;
+
+    position:absolute;
+
+    left:-41px;
+
+    top:6px;
+}
+
+.timeline-item h3{
+
+    color:var(--accent);
+
+    margin-bottom:10px;
+}
+
+.contact{
+
+    background:var(--primary);
+
+    color:white;
+
+    text-align:center;
+
+    padding:80px 20px;
+}
+
+.footer{
+
+    background:#020617;
+
+    color:white;
+
+    text-align:center;
+
+    padding:30px;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+
+        font-size:2.3rem;
+    }
+
+    .hero h2{
+
+        font-size:1rem;
+    }
+
+    .profile-img{
+
+        width:180px;
+        height:180px;
+    }
+
+    .nav-links a{
+
+        display:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="container">
+
+<div class="nav-inner">
+
+<div class="logo">
+HAROL GIOVANNI CIRO
+</div>
+
+<div class="nav-links">
+
+<a href="#contacto">Contacto</a>
+
+<button id="themeToggle" class="theme-btn">
+🌙
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="badge">
+Profesional en Estadística
+</div>
+<br>
+
+<div class="badge" style="background:rgba(16,185,129,.20);color:#6EE7B7;">
+Responsable de Comunicaciones Interceptadas
+</div>
+
+<br>
+
+<!-- REEMPLAZAR AQUÍ -->
+
+<img src="img/IMG_0214.jpg" class="profile-img">
+
+<h1>
+Harol Giovanni Ciro
+</h1>
+
+<h2>
+Estadística Aplicada • Gestión de Información Estratégica • Educación Matemática
+</h2>
+
+<p class="hero-description">
+
+Más de 15 años de experiencia en gestión de información, liderazgo, tecnología y formación de talento humano.
+</p>
+
+<div class="stats">
+
+<div class="stat-card">
+<div class="stat-number">15+</div>
+Años de Experiencia
+</div>
+
+<div class="stat-card">
+<div class="stat-number">144</div>
+Horas de Docencia
+</div>
+
+<div class="stat-card">
+<div class="stat-number">13</div>
+Condecoraciones
+</div>
+
+</div>
+
+<div class="buttons">
+
+<a href="https://www.linkedin.com/in/harol-giovanni-ciro-031236356"
+target="_blank"
+class="btn btn-primary">
+
+LinkedIn
+
+</a>
+
+<a href="#Credenciales"
+class="btn btn-secondary">
+
+Credenciales
+
+</a>
+
+<a href="#contacto"
+class="btn btn-primary">
+
+Contacto
+</a>
+
+<a href="https://wa.me/573503729966"
+target="_blank"
+class="btn btn-primary">
+
+WhatsApp
+
+</a>
+
+<a href="assets/CV_Harol_Giovanni_Ciro.pdf"
+download
+class="btn btn-secondary">
+
+Descargar CV
+
+</a>
+
+</div>
+
+</section>
+
+<section class="section" id="Credenciales">
+
+<div class="container">
+
+<h2 class="section-title">
+
+Formación y Credenciales Verificables
+
+</h2>
+
+<div class="credentials-grid">
+
+    <div class="credential-card">
+
+    <img src="img/estadistica.jpg"
+    class="credential-image">
+
+    <h3>Profesional en Estadística</h3>
+
+        <p>Fundación Universitaria Los Libertadores</p>
+
+        <a href="https://acred.it/BYaRb?utm_source=copy&resource_type=badge&resource=4a6674e0-ef03-4bec-bcea-9c0e9242a8a1"
+        target="_blank"
+        class="credential-btn">
+
+        Ver Diploma
+
+        </a>
+
+    </div>
+
+    <div class="credential-card">
+
+        <img src="img/docencia.jpg"
+        class="credential-image">
+        <h3>Docencia Universitaria</h3>
+
+        <p>Diplomado en Docencia y Didáctica Universitaria
+           6 MESES </p>
+
+        <a href="https://correopoliciagov-my.sharepoint.com/:b:/r/personal/harol_ciro5797_correo_policia_gov_co/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fharol%5Fciro5797%5Fcorreo%5Fpolicia%5Fgov%5Fco%2FDocuments%2FCIRILIN%2Fdocumentos%20profe%2FHAROL%20CIRO%5FDOCENCIA%5FUNIVERSITARIA%2Epdf&parent=%2Fpersonal%2Fharol%5Fciro5797%5Fcorreo%5Fpolicia%5Fgov%5Fco%2FDocuments%2FCIRILIN%2Fdocumentos%20profe&share=cQomUlKK1SvGQ79olg7GeDk6EgUCaoLY2SypijQ2562RAb7rcw"
+        target="_blank"
+        class="credential-btn">
+
+        Ver Diploma
+
+        </a>
+
+    </div>
+
+    <div class="credential-card">
+
+        <img src="img/esjim.jpg"
+        class="credential-image">
+        <h3>Experiencia Docente</h3>
+
+        <p>144 horas certificadas como docente policial</p>
+
+        <a href="https://correopoliciagov-my.sharepoint.com/:b:/r/personal/harol_ciro5797_correo_policia_gov_co/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fharol%5Fciro5797%5Fcorreo%5Fpolicia%5Fgov%5Fco%2FDocuments%2FCIRILIN%2Fdocumentos%20profe%2Fcertificado%20docente%20%20HAROL%20GIOVANNI%20CIRO%20ok%2Epdf&parent=%2Fpersonal%2Fharol%5Fciro5797%5Fcorreo%5Fpolicia%5Fgov%5Fco%2FDocuments%2FCIRILIN%2Fdocumentos%20profe&share=cQrnx1zyPnJ7Qq5sr0cq%2D6ZBEgUCdrUoIJ2RrrmiqKsOo%2DYw0g"
+        target="_blank"
+        class="credential-btn">
+
+        Ver Certificado
+
+        </a>
+
+    </div>
+
+    <div class="credential-card">
+
+        <div class="credential-icon">📊</div>
+
+        <h3>Power BI e IA</h3>
+
+        <p>Visualización y análisis de datos</p>
+
+        <a href="https://acreditta.com/credential/b55c1558-9811-4f1d-a3bc-6422f6b8fb60"
+        target="_blank"
+        class="credential-btn">
+
+        Ver Credencial
+
+        </a>
+
+    </div>
+
+    <div class="credential-card">
+
+        <div class="credential-icon">📈</div>
+
+        <h3>Excel Avanzado</h3>
+
+        <p>Análisis y automatización</p>
+
+        <a href="https://acreditta.com/credential/7de51ae4-5a03-4e94-8527-1781236e0118"
+        target="_blank"
+        class="credential-btn">
+
+        Ver Credencial
+
+        </a>
+
+    </div>
+
+    <div class="credential-card">
+
+        <div class="credential-icon">🤖</div>
+
+        <h3>Maker IA</h3>
+
+        <p>Inteligencia Artificial aplicada a la docencia</p>
+
+        <a href="https://acred.it/8gzkJ"
+        target="_blank"
+        class="credential-btn">
+
+        Ver Credencial
+
+        </a>
+
+    </div>
+
+    <div class="credential-card">
+
+        <div class="credential-icon">🌎</div>
+
+        <h3>Inglés B1</h3>
+
+        <p>Competencia lingüística certificada</p>
+
+        <a href="https://www.acreditta.com/credential/99c9e1e5-d667-4042-ac28-f3263ba76677?utm_source=copy&resource_type=badge&resource=99c9e1e5-d667-4042-ac28-f3263ba76677"
+        target="_blank"
+        class="credential-btn">
+
+        Ver Credencial
+
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="trayectoria">
+
+<div class="container">
+
+<h2 class="section-title">
+Mi Trayectoria
+</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<h3>
+👮 Formación y Servicio
+</h3>
+
+<p>
+Inicio de trayectoria profesional en la Policía Nacional de Colombia.
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>
+📡 Información Estratégica
+</h3>
+
+<p>
+Experiencia en análisis especializado y gestión de información para apoyar procesos de toma de decisiones.
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>
+💻 Tecnología
+</h3>
+
+<p>
+Administración y aprovechamiento de recursos tecnológicos en entornos de alta responsabilidad.
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>
+👨‍🏫 Docencia Policial ESJIM
+</h3>
+
+<p>
+Docente en la Escuela de Suboficiales y Nivel Ejecutivo Gonzalo Jiménez de Quesada (ESJIM), impartiendo las asignaturas Ejercicio del Mando y Servicio de Policía, acumulando 144 horas certificadas de experiencia docente.
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>
+👥 Liderazgo
+</h3>
+
+<p>
+Coordinación de equipos de trabajo, desarrollo del talento humano y gestión de procesos especializados.
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>
+🎓 Profesional en Estadística
+</h3>
+
+<p>
+Fortalecimiento de competencias en estadística aplicada, analítica de datos y toma de decisiones basada en evidencia.
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>
+📚 Educación Matemática
+</h3>
+
+<p>
+Proyección académica orientada a la docencia universitaria, investigación y fortalecimiento de competencias matemáticas y estadísticas.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="actualmente">
+
+<div class="container">
+
+<h2 class="section-title">
+
+Situación Profesional Actual
+
+</h2>
+
+<div class="grid">
+
+<div class="card">
+✅ Responsable de Comunicaciones Interceptadas
+</div>
+
+<div class="card">
+✅ Profesional en Estadística
+</div>
+
+<div class="card">
+✅ Docente policial certificado con 144 horas de experiencia docente en la ESJIM
+</div>
+
+<div class="card">
+✅ Formación permanente en Analítica de Datos y Power BI
+</div>
+
+<div class="card">
+✅ Desarrollo de capacidades docentes
+</div>
+
+<div class="card">
+✅ Automatización e Inteligencia Artificial
+</div>
+
+<div class="card">
+✅ Proyección académica hacia Educación Matemática
+</div>
+
+<div class="card">
+✅ Administrador Policial en formación
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="container">
+
+<div class="card" style="text-align:center;">
+
+<h2>
+
+Los datos cuentan historias; el análisis permite convertirlas en decisiones.
+
+</h2>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="reconocimientos">
+
+<div class="container">
+
+<h2 class="section-title">
+
+Reconocimientos
+
+</h2>
+
+<div class="grid">
+
+<div class="card">
+🏅<br><br>
+13 Condecoraciones Institucionales
+</div>
+
+<div class="card">
+⭐<br><br>
+47 Felicitaciones Oficiales
+</div>
+
+<div class="card">
+👨‍🏫<br><br>
+144 Horas de Experiencia Docente Policial Certificada
+</div>
+
+<div class="card">
+🎓<br><br>
+Diplomado en Docencia y Didáctica Universitaria (120 horas)
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contacto" class="contact">
+
+<h2>
+¿Hablamos?
+</h2>
+
+<br><br>
+
+<p>
+📧 kurumada3018@gmail.com
+</p>
+
+<br>
+
+<p>
+📧 harol.ciro5797@correo.policia.gov.co
+</p>
+
+<br>
+
+<p>
+📍 Bogotá D.C. - Colombia
+</p>
+
+</section>
+
+<footer class="footer">
+
+HAROL GIOVANNI CIRO
+
+<br><br>
+
+Profesional en Estadística
+
+</footer>
+
+<script>
+
+const toggle =
+document.getElementById("themeToggle");
+
+if(localStorage.getItem("theme")==="dark"){
+
+document.body.classList.add("dark-mode");
+toggle.innerHTML="☀️";
+
+}
+
+toggle.addEventListener("click",()=>{
+
+document.body.classList.toggle("dark-mode");
+
+if(document.body.classList.contains("dark-mode")){
+
+localStorage.setItem("theme","dark");
+toggle.innerHTML="☀️";
+
+}else{
+
+localStorage.setItem("theme","light");
+toggle.innerHTML="🌙";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
